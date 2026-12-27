@@ -1,5 +1,5 @@
 /**
- * FormSnap Main Application Controller
+ * Photo Resizer Main Application Controller
  * 100% Client-Side Exam, Form & Job Portal Photo & Signature Resizer
  */
 import { EXAM_PRESETS, CATEGORY_LABELS } from './presets.js';
