@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FormSnap — Exam, Form &amp; Job Portal Photo &amp; Signature Resizer</title>
+  <meta name="description" content="100% private, client-side photo and signature resizer for SSC, UPSC, NEET, JEE, IBPS, PAN Card, Passport, and Visa portals. Exact KB compression, DPI setter, and print sheets." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#/" class="brand" id="brandLink" aria-label="FormSnap Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <circle cx="9" cy="9" r="2" />
+            <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+          </svg>
+        </span>
+        <span class="brand-text">FormSnap</span>
+        <span class="brand-tag">100% Local</span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Tool Modes">
+        <button class="nav-tab active" data-mode="resizer">Resizer</button>
+        <button class="nav-tab" data-mode="combo">Combo Mode</button>
+        <button class="nav-tab" data-mode="signature">Signature Pad</button>
+        <button class="nav-tab" data-mode="print">Print Sheet</button>
+        <button class="nav-tab" data-mode="bulk">Bulk Mode</button>
+        <button class="nav-tab" data-mode="library">Preset Library</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-pill-btn" id="themeToggle" aria-label="Toggle Light or Dark mode" title="Switch Light / Dark Mode">
+          <svg class="sun-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          <svg class="moon-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <span class="theme-label-light">Dark Mode</span>
+          <span class="theme-label-dark">Light Mode</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <button class="nav-tab active" data-mode="resizer">Resizer</button>
+      <button class="nav-tab" data-mode="combo">Combo Mode</button>
+      <button class="nav-tab" data-mode="signature">Signature Pad</button>
+      <button class="nav-tab" data-mode="print">Print Sheet</button>
+      <button class="nav-tab" data-mode="bulk">Bulk Mode</button>
+      <button class="nav-tab" data-mode="library">Preset Library</button>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Subtle Non-Intrusive Top Ad Slot -->
+    <aside class="ad-slot ad-slot-top" aria-label="Advertisement placeholder">
+      <span class="ad-label">Sponsored</span>
+      <span class="ad-placeholder-text">Clean 728×90 / Responsive Banner Ad Zone — Never crowds upload or download controls</span>
+    </aside>
+
+    <!-- Active Route / Exam Header Banner (populated when an exam preset route is active) -->
+    <section class="exam-hero card" id="examHero" hidden>
+      <div class="exam-hero-content">
+        <div class="exam-hero-badge" id="examHeroCategory">Central Exam</div>
+        <h1 id="examHeroTitle">SSC CGL Photo &amp; Signature Resizer</h1>
+        <p id="examHeroDesc">Pre-configured dimensions, KB limits, and DPI for instant portal compliance.</p>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="clearRouteBtn">All Presets</button>
+    </section>
+
+    <!-- ================= MODE 1: STANDARD 3-STEP RESIZER ================= -->
+    <div id="mode-resizer" class="mode-panel active">
+      <!-- Privacy Trust Badge + Step Indicator -->
+      <div class="top-meta-row">
+        <div class="privacy-badge">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+          </svg>
+          <span><strong>100% Private</strong> — Processed locally on your device. Zero files uploaded or stored.</span>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="resizeAnotherBtn" hidden>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          Resize Another
+        </button>
+      </div>
+
+      <!-- 3-Step Stepper -->
+      <div class="stepper" aria-label="Progress steps">
+        <div class="step-pill active" id="stepPill1">
+          <span class="step-num">1</span>
+          <span class="step-label">Choose Exam / Preset</span>
+        </div>
+        <div class="step-divider"></div>
+        <div class="step-pill" id="stepPill2">
+          <span class="step-num">2</span>
+          <span class="step-label">Upload &amp; Adjust</span>
+        </div>
+        <div class="step-divider"></div>
+        <div class="step-pill" id="stepPill3">
+          <span class="step-num">3</span>
+          <span class="step-label">Check Compliance &amp; Download</span>
+        </div>
+      </div>
+
+      <!-- Quick-Start Popular Presets (PhotoFit-style 1-click access) -->
+      <div class="quick-start-bar" id="quickStartBar">
+        <span class="quick-start-label">Popular:</span>
+        <button class="chip" data-quickpreset="ssc-cgl">SSC CGL</button>
+        <button class="chip" data-quickpreset="upsc-cse">UPSC CSE</button>
+        <button class="chip" data-quickpreset="neet-ug">NEET UG</button>
+        <button class="chip" data-quickpreset="ibps-po">IBPS PO</button>
+        <button class="chip" data-quickpreset="cat-iim">CAT</button>
+        <button class="chip" data-quickpreset="pan-nsdl">PAN NSDL</button>
+        <button class="chip" data-quickpreset="indian-passport">Passport</button>
+        <button class="chip" data-quickpreset="visa-global">US/UK Visa</button>
+      </div>
+
+      <!-- STEP 1: Choose Exam / Preset (or Custom) -->
+      <section class="card step-card" id="step1Section">
+        <div class="card-header">
+          <div>
+            <h2>1. Choose Exam / Preset</h2>
+            <p class="muted">Select an official exam or portal preset, or switch to Custom dimensions.</p>
+          </div>
+          <div class="doc-type-tabs" role="tablist" aria-label="Document Type">
+            <button class="chip active" data-doctype="photo">Photograph</button>
+            <button class="chip" data-doctype="signature">Signature</button>
+            <button class="chip" data-doctype="thumb">Thumb Impression</button>
+            <button class="chip" data-doctype="declaration">Handwritten Declaration</button>
+          </div>
+        </div>
+
+        <div class="preset-controls">
+          <div class="search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="presetSearch" class="input" placeholder="Search SSC, UPSC, NEET, IBPS, PAN, Passport, Visa..." aria-label="Search exam presets" />
+          </div>
+          <div class="category-tabs" id="categoryTabs">
+            <button class="cat-tab active" data-cat="all">All</button>
+            <button class="cat-tab" data-cat="central">Central Exams</button>
+            <button class="cat-tab" data-cat="entrance">Entrance</button>
+            <button class="cat-tab" data-cat="banking">Banking &amp; Defence</button>
+            <button class="cat-tab" data-cat="state">State PSC &amp; Police</button>
+            <button class="cat-tab" data-cat="id">ID &amp; Visa</button>
+            <button class="cat-tab" data-cat="custom">Custom</button>
+          </div>
+        </div>
+
+        <div class="preset-grid" id="presetGrid"></div>
+
+        <!-- Custom Settings Drawer (shown when Custom is selected or toggled) -->
+        <div class="custom-panel" id="customPanel" hidden>
+          <div class="custom-panel-header">
+            <h3>Custom Dimensions &amp; KB Target</h3>
+            <div class="custom-actions">
+              <button class="btn btn-ghost btn-sm" id="saveCustomPresetBtn">Save to LocalStorage</button>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="customWidth">Width</label>
+              <input type="number" id="customWidth" class="input" value="200" min="1" step="any" />
+            </div>
+            <div class="field">
+              <label for="customHeight">Height</label>
+              <input type="number" id="customHeight" class="input" value="230" min="1" step="any" />
+            </div>
+            <div class="field">
+              <label for="customUnit">Unit</label>
+              <select id="customUnit" class="input">
+                <option value="px">px (Pixels)</option>
+                <option value="cm">cm (Centimeters)</option>
+                <option value="mm">mm (Millimeters)</option>
+                <option value="in">in (Inches)</option>
+                <option value="%">% (Percent of original)</option>
+              </select>
+            </div>
+            <div class="field field-checkbox">
+              <label class="toggle-label">
+                <input type="checkbox" id="lockAspectToggle" checked />
+                <span>Lock Aspect Ratio</span>
+              </label>
+            </div>
+            <div class="field">
+              <label for="customMinKb">Min Size (KB)</label>
+              <input type="number" id="customMinKb" class="input" value="20" min="1" />
+            </div>
+            <div class="field">
+              <label for="customMaxKb">Max Size (KB)</label>
+              <input type="number" id="customMaxKb" class="input" value="50" min="1" />
+            </div>
+            <div class="field">
+              <label for="customDpi">Print DPI</label>
+              <input type="number" id="customDpi" class="input" value="200" min="72" max="1200" />
+            </div>
+            <div class="field">
+              <label for="customFormat">Output Format</label>
+              <select id="customFormat" class="input">
+                <option value="image/jpeg">JPG / JPEG</option>
+                <option value="image/png">PNG</option>
+                <option value="image/webp">WebP</option>
+              </select>
+            </div>
+          </div>
+          <div class="kb-quick-row">
+            <span class="label-xs">Quick KB Limits:</span>
+            <button type="button" class="chip" data-quickkb="10-20">10–20 KB</button>
+            <button type="button" class="chip" data-quickkb="20-50">20–50 KB</button>
+            <button type="button" class="chip" data-quickkb="10-100">10–100 KB</button>
+            <button type="button" class="chip" data-quickkb="20-200">20–200 KB</button>
+          </div>
+        </div>
+
+        <!-- Active Preset Summary Bar -->
+        <div class="active-preset-bar" id="activePresetBar">
+          <div class="preset-summary-info">
+            <span class="preset-badge" id="activePresetBadge">SSC CGL / CHSL</span>
+            <span class="preset-specs" id="activePresetSpecs">200 × 230 px • 20–50 KB • 200 DPI • JPG</span>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="toggleCustomOverrideBtn">Customize Specs</button>
+        </div>
+      </section>
+
+      <!-- STEP 2: Upload & Adjust -->
+      <section class="card step-card" id="step2Section">
+        <div class="card-header">
+          <div>
+            <h2>2. Upload &amp; Adjust</h2>
+            <p class="muted">Supports JPG, JPEG, PNG, WebP, and HEIC. Everything stays on your device.</p>
+          </div>
+        </div>
+
+        <!-- Upload Dropzone -->
+        <div class="dropzone" id="mainDropzone" tabindex="0" role="button" aria-label="Upload image">
+          <input type="file" id="mainFileInput" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif,.jpg,.jpeg,.png,.webp" hidden />
+          <div class="dropzone-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>
+            </svg>
+          </div>
+          <p class="dropzone-title">Drop your photo or signature here, or <span class="link-accent">browse files</span></p>
+          <p class="dropzone-sub">JPG, PNG, WebP, HEIC • No sign-up • No watermarks</p>
+        </div>
+
+        <!-- Editor Workspace (hidden until image uploaded) -->
+        <div class="editor-workspace" id="editorWorkspace" hidden>
+          <div class="editor-grid">
+            <!-- Left: Interactive Crop Canvas -->
+            <div class="crop-column">
+              <div class="crop-stage-header">
+                <span class="label-sm">Interactive Crop &amp; Framing</span>
+                <label class="toggle-label sm">
+                  <input type="checkbox" id="faceGuideToggle" />
+                  <span>75–80% Face Guide</span>
+                </label>
+              </div>
+
+              <div class="crop-stage" id="cropStage">
+                <canvas id="cropCanvas"></canvas>
+                <div class="crop-grid-overlay" id="cropGridOverlay"></div>
+                <div class="face-guide-overlay" id="faceGuideOverlay" hidden>
+                  <div class="face-oval"></div>
+                  <span class="face-guide-text">Align face inside oval (75–80%)</span>
+                </div>
+              </div>
+
+              <div class="crop-toolbar">
+                <div class="zoom-control">
+                  <span class="label-xs">Zoom</span>
+                  <input type="range" id="zoomSlider" min="1" max="3" step="0.02" value="1" />
+                  <span class="label-xs" id="zoomValue">1.0×</span>
+                </div>
+                <div class="transform-btns">
+                  <button class="btn btn-outline btn-sm" id="rotateLeftBtn" title="Rotate 90° Left">↺ 90°</button>
+                  <button class="btn btn-outline btn-sm" id="rotateRightBtn" title="Rotate 90° Right">↻ 90°</button>
+                  <button class="btn btn-outline btn-sm" id="flipHBtn" title="Flip Horizontal">⇄ Flip H</button>
+                  <button class="btn btn-outline btn-sm" id="flipVBtn" title="Flip Vertical">⇅ Flip V</button>
+                  <button class="btn btn-ghost btn-sm" id="resetCropBtn">Reset</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Adjustments & Value-Add Tools -->
+            <div class="controls-column">
+              <div class="accordion-group">
+                <!-- Name & Date of Photo (DOP) Slate -->
+                <details class="tool-accordion" open>
+                  <summary>
+                    <span>Name &amp; Date of Photo (DOP) Slate</span>
+                    <span class="badge-subtle">Optional</span>
+                  </summary>
+                  <div class="accordion-body">
+                    <label class="toggle-label">
+                      <input type="checkbox" id="dopToggle" />
+                      <span>Add white Name &amp; Date strip at bottom</span>
+                    </label>
+                    <div class="dop-fields" id="dopFields" hidden>
+                      <div class="form-grid-2">
+                        <div class="field">
+                          <label for="dopName">Applicant Name</label>
+                          <input type="text" id="dopName" class="input" placeholder="e.g. RAHUL SHARMA" />
+                        </div>
+                        <div class="field">
+                          <label for="dopDate">Date of Photo</label>
+                          <input type="text" id="dopDate" class="input" placeholder="e.g. 27-12-2026" />
+                        </div>
+                        <div class="field">
+                          <label for="dopFontSize">Font Size</label>
+                          <select id="dopFontSize" class="input">
+                            <option value="small">Small</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="large">Large</option>
+                          </select>
+                        </div>
+                        <div class="field">
+                          <label for="dopAlign">Alignment</label>
+                          <select id="dopAlign" class="input">
+                            <option value="center" selected>Center</option>
+                            <option value="left">Left</option>
+                            <option value="right">Right</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+
+                <!-- Signature Cleanup & Background Whitener -->
+                <details class="tool-accordion">
+                  <summary>
+                    <span>Signature Cleanup &amp; Whitener</span>
+                    <span class="badge-subtle">Ink Boost</span>
+                  </summary>
+                  <div class="accordion-body">
+                    <label class="toggle-label">
+                      <input type="checkbox" id="sigCleanToggle" />
+                      <span>Enable Signature Ink Cleanup</span>
+                    </label>
+                    <div class="slider-stack" id="sigCleanControls">
+                      <div class="slider-row">
+                        <label for="sigBrightness">Brightness</label>
+                        <input type="range" id="sigBrightness" min="-50" max="80" value="20" />
+                        <span id="sigBrightnessVal">+20</span>
+                      </div>
+                      <div class="slider-row">
+                        <label for="sigContrast">Contrast</label>
+                        <input type="range" id="sigContrast" min="0" max="100" value="40" />
+                        <span id="sigContrastVal">+40</span>
+                      </div>
+                      <div class="slider-row">
+                        <label for="sigThreshold">B&amp;W Threshold</label>
+                        <input type="range" id="sigThreshold" min="0" max="240" value="0" />
+                        <span id="sigThresholdVal">Off</span>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+
+                <!-- Background Remover / Plain White Replacer -->
+                <details class="tool-accordion">
+                  <summary>
+                    <span>Background Replacer</span>
+                    <span class="badge-pro">Pro-Ready</span>
+                  </summary>
+                  <div class="accordion-body">
+                    <p class="muted-xs">Brightens or replaces light/uneven studio backgrounds with a clean solid color.</p>
+                    <div class="bg-mode-row">
+                      <button class="chip active" data-bgmode="none">Original</button>
+                      <button class="chip" data-bgmode="white">Plain White</button>
+                      <button class="chip" data-bgmode="lightblue">Light Blue</button>
+                    </div>
+                    <div class="slider-row" id="bgSensitivityRow" hidden>
+                      <label for="bgSensitivity">Sensitivity</label>
+                      <input type="range" id="bgSensitivity" min="10" max="90" value="38" />
+                      <span id="bgSensitivityVal">38</span>
+                    </div>
+                  </div>
+                </details>
+
+                <!-- Exact Output Overrides -->
+                <details class="tool-accordion">
+                  <summary>
+                    <span>Target KB, DPI &amp; Format Override</span>
+                  </summary>
+                  <div class="accordion-body">
+                    <div class="form-grid-2">
+                      <div class="field">
+                        <label for="quickMinKb">Min KB</label>
+                        <input type="number" id="quickMinKb" class="input" min="1" />
+                      </div>
+                      <div class="field">
+                        <label for="quickMaxKb">Max KB</label>
+                        <input type="number" id="quickMaxKb" class="input" min="1" />
+                      </div>
+                      <div class="field">
+                        <label for="quickDpi">DPI</label>
+                        <input type="number" id="quickDpi" class="input" min="72" max="1200" />
+                      </div>
+                      <div class="field">
+                        <label for="quickFormat">Format</label>
+                        <select id="quickFormat" class="input">
+                          <option value="image/jpeg">JPG</option>
+                          <option value="image/png">PNG</option>
+                          <option value="image/webp">WebP</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 3: Check Compliance & Download -->
+      <section class="card step-card" id="step3Section" hidden>
+        <div class="card-header">
+          <div>
+            <h2>3. Check Compliance &amp; Download</h2>
+            <p class="muted">Real-time before &amp; after comparison with instant portal compliance verification.</p>
+          </div>
+        </div>
+
+        <!-- Instant Compliance Checker Strip -->
+        <div class="compliance-strip" id="complianceStrip"></div>
+
+        <!-- Before / After Side-by-Side Preview -->
+        <div class="preview-compare">
+          <div class="preview-box">
+            <div class="preview-box-header">
+              <span class="preview-label">Original</span>
+              <span class="preview-meta" id="origMeta">—</span>
+            </div>
+            <div class="preview-img-wrap">
+              <img id="origPreviewImg" alt="Original uploaded image" />
+            </div>
+          </div>
+          <div class="preview-box preview-box-output">
+            <div class="preview-box-header">
+              <span class="preview-label">Output (Ready to Upload)</span>
+              <span class="preview-meta" id="outMeta">—</span>
+            </div>
+            <div class="preview-img-wrap">
+              <img id="outPreviewImg" alt="Processed output image" />
+            </div>
+          </div>
+        </div>
+
+        <div class="download-bar">
+          <div class="download-filename">
+            <span class="label-xs">File name:</span>
+            <code id="outFileName">photo_ready.jpg</code>
+          </div>
+          <div class="download-actions">
+            <button class="btn btn-outline" id="sendToPrintBtn">Add to Print Sheet</button>
+            <button class="btn btn-primary btn-lg" id="downloadBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              Download Ready File
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= MODE 2: PHOTO + SIGNATURE COMBO MODE ================= -->
+    <div id="mode-combo" class="mode-panel" hidden>
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>Photo + Signature + Thumb Combo Mode</h2>
+            <p class="muted">Prepare all your portal files on one screen and download individually or as a single ZIP.</p>
+          </div>
+          <div class="combo-preset-select">
+            <select id="comboExamSelect" class="input" aria-label="Select Exam for Combo Mode"></select>
+          </div>
+        </div>
+
+        <div class="combo-grid" id="comboGrid">
+          <!-- Photo Slot -->
+          <div class="combo-card" data-slot="photo">
+            <div class="combo-card-head">
+              <h3>Photograph</h3>
+              <span class="combo-spec" id="comboSpecPhoto">—</span>
+            </div>
+            <label class="combo-drop">
+              <input type="file" accept="image/*,.heic,.heif" class="combo-input" data-slot="photo" hidden />
+              <div class="combo-preview-area" id="comboPreviewPhoto">
+                <span>Click to upload Photo</span>
+              </div>
+            </label>
+            <div class="combo-status" id="comboStatusPhoto">Waiting for upload</div>
+            <button class="btn btn-outline btn-sm combo-dl-btn" data-slot="photo" disabled>Download photo_ready.jpg</button>
+          </div>
+
+          <!-- Signature Slot -->
+          <div class="combo-card" data-slot="signature">
+            <div class="combo-card-head">
+              <h3>Signature</h3>
+              <span class="combo-spec" id="comboSpecSignature">—</span>
+            </div>
+            <label class="combo-drop">
+              <input type="file" accept="image/*,.heic,.heif" class="combo-input" data-slot="signature" hidden />
+              <div class="combo-preview-area" id="comboPreviewSignature">
+                <span>Click to upload Signature</span>
+              </div>
+            </label>
+            <label class="toggle-label sm">
+              <input type="checkbox" id="comboSigClean" checked />
+              <span>Auto-whiten signature background</span>
+            </label>
+            <div class="combo-status" id="comboStatusSignature">Waiting for upload</div>
+            <button class="btn btn-outline btn-sm combo-dl-btn" data-slot="signature" disabled>Download signature_ready.jpg</button>
+          </div>
+
+          <!-- Thumb Slot -->
+          <div class="combo-card" data-slot="thumb">
+            <div class="combo-card-head">
+              <h3>Left/Right Thumb</h3>
+              <span class="combo-spec" id="comboSpecThumb">—</span>
+            </div>
+            <label class="combo-drop">
+              <input type="file" accept="image/*,.heic,.heif" class="combo-input" data-slot="thumb" hidden />
+              <div class="combo-preview-area" id="comboPreviewThumb">
+                <span>Click to upload Thumb</span>
+              </div>
+            </label>
+            <div class="combo-status" id="comboStatusThumb">Optional</div>
+            <button class="btn btn-outline btn-sm combo-dl-btn" data-slot="thumb" disabled>Download thumb_ready.jpg</button>
+          </div>
+        </div>
+
+        <div class="combo-footer">
+          <button class="btn btn-primary" id="comboDownloadZipBtn" disabled>Download All Ready Files (ZIP)</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= MODE 3: DRAW / TYPE SIGNATURE PAD ================= -->
+    <div id="mode-signature" class="mode-panel" hidden>
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>Draw or Type Signature Creator</h2>
+            <p class="muted">Create a crisp signature on pure white background and export at your exact exam KB limit.</p>
+          </div>
+          <div class="doc-type-tabs">
+            <button class="chip active" data-sigtab="draw">Draw Signature</button>
+            <button class="chip" data-sigtab="type">Type Signature</button>
+          </div>
+        </div>
+
+        <div class="sig-pad-layout">
+          <div class="sig-canvas-wrap">
+            <div id="sigDrawPanel">
+              <canvas id="sigDrawCanvas" width="600" height="220"></canvas>
+              <p class="muted-xs">Draw smoothly with your mouse, trackpad, or finger.</p>
+            </div>
+            <div id="sigTypePanel" hidden>
+              <input type="text" id="sigTypeInput" class="input input-lg" placeholder="Type your full name..." value="Aarav Sharma" />
+              <div class="sig-font-choices">
+                <button class="chip active" data-sigfont="Great Vibes">Cursive Classic</button>
+                <button class="chip" data-sigfont="Dancing Script">Neat Script</button>
+                <button class="chip" data-sigfont="Georgia">Formal Serif</button>
+              </div>
+              <canvas id="sigTypePreviewCanvas" width="600" height="200"></canvas>
+            </div>
+          </div>
+
+          <div class="sig-controls">
+            <div class="field">
+              <label>Ink Color</label>
+              <div class="bg-mode-row">
+                <button class="chip active" data-ink="#0f172a">Black Ink</button>
+                <button class="chip" data-ink="#1d4ed8">Blue Ink</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="sigStrokeWidth">Stroke Thickness</label>
+              <input type="range" id="sigStrokeWidth" min="1.5" max="7" step="0.5" value="3" />
+            </div>
+            <div class="field">
+              <label for="sigExportPreset">Exam Preset</label>
+              <select id="sigExportPreset" class="input"></select>
+            </div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="sigTargetMinKb">Min KB</label>
+                <input type="number" id="sigTargetMinKb" class="input" value="10" />
+              </div>
+              <div class="field">
+                <label for="sigTargetMaxKb">Max KB</label>
+                <input type="number" id="sigTargetMaxKb" class="input" value="20" />
+              </div>
+            </div>
+            <div class="sig-btn-row">
+              <button class="btn btn-ghost" id="sigClearBtn">Clear</button>
+              <button class="btn btn-primary" id="sigExportBtn">Export Signature JPG</button>
+            </div>
+            <div class="muted-xs" id="sigExportStatus"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= MODE 4: PRINTABLE PASSPORT PHOTO SHEET ================= -->
+    <div id="mode-print" class="mode-panel" hidden>
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>Printable Passport Photo Sheet Maker</h2>
+            <p class="muted">Arrange multiple copies onto a 4×6 inch or A4 sheet with subtle cut guides at 300 DPI.</p>
+          </div>
+        </div>
+
+        <div class="print-layout">
+          <div class="print-controls">
+            <div class="field">
+              <label>Source Photo</label>
+              <label class="btn btn-outline btn-block">
+                <input type="file" id="printFileInput" accept="image/*,.heic,.heif" hidden />
+                Upload Passport Photo
+              </label>
+              <p class="muted-xs" id="printSourceLabel">Or use your resized photo from Step 3.</p>
+            </div>
+            <div class="field">
+              <label for="printPaperSize">Paper Size</label>
+              <select id="printPaperSize" class="input">
+                <option value="4x6">4 × 6 inch (1200 × 1800 px @ 300 DPI)</option>
+                <option value="a4">A4 (2480 × 3508 px @ 300 DPI)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="printCopies">Number of Copies</label>
+              <select id="printCopies" class="input">
+                <option value="4">4 Copies</option>
+                <option value="6" selected>6 Copies</option>
+                <option value="8">8 Copies</option>
+                <option value="12">12 Copies</option>
+                <option value="custom">Custom Count</option>
+              </select>
+            </div>
+            <div class="field" id="printCustomCopiesField" hidden>
+              <label for="printCustomCopies">Custom Copies</label>
+              <input type="number" id="printCustomCopies" class="input" value="10" min="1" max="40" />
+            </div>
+            <label class="toggle-label">
+              <input type="checkbox" id="printCutGuides" checked />
+              <span>Show subtle cut-guide borders</span>
+            </label>
+            <div class="sig-btn-row">
+              <button class="btn btn-primary" id="printDownloadBtn" disabled>Download Sheet JPG</button>
+              <button class="btn btn-outline" id="printNowBtn" disabled>Print Sheet</button>
+            </div>
+          </div>
+          <div class="print-preview-wrap">
+            <canvas id="printCanvas"></canvas>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= MODE 5: BULK / BATCH MODE ================= -->
+    <div id="mode-bulk" class="mode-panel" hidden>
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>Bulk / Batch Resizer (ZIP Download)</h2>
+            <p class="muted">Upload multiple photos or signatures, apply one preset to all, and download a single ZIP.</p>
+          </div>
+          <select id="bulkPresetSelect" class="input" aria-label="Select preset for bulk resize"></select>
+        </div>
+
+        <label class="dropzone" id="bulkDropzone">
+          <input type="file" id="bulkFileInput" multiple accept="image/*,.heic,.heif" hidden />
+          <p class="dropzone-title">Drop multiple images here, or <span class="link-accent">select batch files</span></p>
+          <p class="dropzone-sub">All files are processed locally in your browser</p>
+        </label>
+
+        <div class="bulk-list" id="bulkList"></div>
+
+        <div class="combo-footer" id="bulkFooter" hidden>
+          <span class="muted" id="bulkSummary">0 files processed</span>
+          <button class="btn btn-primary" id="bulkDownloadZipBtn">Download All as ZIP</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= MODE 6: LIVE EXAM REQUIREMENT LIBRARY & SEO GUIDES ================= -->
+    <div id="mode-library" class="mode-panel" hidden>
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>Live Exam &amp; Portal Requirement Table</h2>
+            <p class="muted">Quick-reference dimensions, KB limits, DPI, and format. <strong>Note:</strong> Always double-check the latest official notification before final submission.</p>
+          </div>
+          <input type="search" id="librarySearch" class="input" placeholder="Filter table..." style="max-width:240px;" />
+        </div>
+        <div class="table-wrap">
+          <table class="req-table">
+            <thead>
+              <tr>
+                <th>Exam / Portal</th>
+                <th>Category</th>
+                <th>Photo Specs</th>
+                <th>Signature Specs</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="libraryTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- SEO Guide, Rejection Reasons & FAQ Section (dynamically updated per active preset/route) -->
+    <section class="card seo-section" id="seoSection">
+      <div class="seo-grid">
+        <div>
+          <h2 id="seoGuideTitle">How to Resize Photo &amp; Signature in 3 Simple Steps</h2>
+          <ol class="guide-list" id="seoGuideList">
+            <li><strong>Choose your exam preset:</strong> Pick SSC, UPSC, NEET, IBPS, PAN, or Custom dimensions.</li>
+            <li><strong>Upload &amp; frame locally:</strong> Crop, rotate, add a Name &amp; DOP slate, or whiten your signature.</li>
+            <li><strong>Verify &amp; download:</strong> Check the green compliance badges and download your exact-KB JPG.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Common Portal Rejection Reasons</h3>
+          <ul class="rejection-list" id="seoRejectionList">
+            <li>File size slightly above or below the strict KB window (e.g., 52 KB instead of 20–50 KB).</li>
+            <li>Blurry or low-contrast signature photographed in dim room lighting.</li>
+            <li>Incorrect aspect ratio causing stretched or squished faces.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="faq-block">
+        <h3>Frequently Asked Questions</h3>
+        <div class="faq-list" id="seoFaqList">
+          <details class="faq-item">
+            <summary>Are my photos or signatures uploaded to any server?</summary>
+            <p>No. Every resize, compression, DPI update, and ZIP export runs 100% locally in your browser using HTML5 Canvas.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How does the exact KB compressor avoid blurriness?</summary>
+            <p>It uses binary search over JPEG encoding quality at your exact target pixel dimensions, finding the highest possible visual clarity that fits within your KB range.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does this work with iPhone HEIC photos?</summary>
+            <p>Yes. You can upload JPG, PNG, WebP, and HEIC images and export cleanly as JPG or PNG.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subtle Bottom Ad Placeholder -->
+    <aside class="ad-slot ad-slot-bottom" aria-label="Advertisement placeholder">
+      <span class="ad-label">Sponsored</span>
+      <span class="ad-placeholder-text">Non-Intrusive Footer Ad Zone — Comfortably spaced below main workflow</span>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>FormSnap — 100% Client-Side Exam, Form &amp; Job Portal Photo &amp; Signature Resizer. Always verify with the latest official exam notification.</p>
+      <div class="footer-links" id="footerPopularRoutes"></div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
